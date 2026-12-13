@@ -12,7 +12,22 @@
     background: radial-gradient(circle at top, #3b155e 0%, #1d0a30 55%, #12051f 100%);
     background-attachment: fixed;
     -webkit-tap-highlight-color: transparent;
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
   }
+}
+
+/* Safe-area helpers for Android EdgeToEdge & notched displays */
+.safe-pt {
+  padding-top: max(1rem, env(safe-area-inset-top));
+}
+
+.safe-pb {
+  padding-bottom: max(1rem, env(safe-area-inset-bottom));
+}
+
+.safe-pb-lg {
+  padding-bottom: max(3rem, calc(env(safe-area-inset-bottom) + 1.5rem));
 }
 
 /* Custom thin scrollbar for round matrix */

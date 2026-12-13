@@ -31,7 +31,7 @@ export function HomeView({
   const completedGames = games.filter((g) => g.status === 'completed');
 
   return (
-    <div className="min-h-[100dvh] max-w-xl mx-auto px-4 pt-6 pb-12 flex flex-col gap-6">
+    <div className="min-h-[100dvh] w-full max-w-3xl mx-auto px-4 sm:px-6 safe-pt safe-pb-lg flex flex-col gap-6">
       {/* Header */}
       <header className="flex items-center justify-between">
         <div className="flex items-center gap-3">

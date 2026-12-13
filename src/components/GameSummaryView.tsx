@@ -62,7 +62,7 @@ export function GameSummaryView({
   };
 
   return (
-    <div className="min-h-[100dvh] max-w-xl mx-auto px-4 pt-4 pb-12 space-y-6">
+    <div className="min-h-[100dvh] w-full max-w-3xl mx-auto px-4 sm:px-6 safe-pt safe-pb-lg space-y-6">
       {/* Top Bar */}
       <header className="flex items-center justify-between">
         <button
@@ -143,7 +143,7 @@ export function GameSummaryView({
       </section>
 
       {/* Post-Game Highlights */}
-      <section className="grid grid-cols-2 gap-2.5">
+      <section className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
         <div className="rounded-2xl bg-white/6 border border-white/10 p-3.5">
           <div className="flex items-center gap-1.5 text-xs font-semibold text-amber-300 mb-1">
             <Award className="w-3.5 h-3.5" /> Most Went Out

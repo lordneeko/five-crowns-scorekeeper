@@ -180,6 +180,36 @@ describe('Five Crowns Rules & Scoring Engine', () => {
     const stats = computeGameStats(game);
     expect(stats.mostWentOut).toEqual({ playerNames: ['Alice'], count: 1 });
     expect(stats.highestSingleRound).toEqual({ playerName: 'Bob', round: 10, points: 70 });
+    expect(stats.lowestNonZeroRound).toEqual({ playerName: 'Bob', round: 10, points: 70 });
     expect(stats.totalPointsScored).toBe(70);
+  });
+
+  it('throws on fewer than 2 players or missing player entry in standard rounds', () => {
+    expect(() =>
+      createNewGame({ id: 'bad', playerNames: ['Solo'], now: 1000 }),
+    ).toThrow(/at least 2 players/i);
+
+    const game = createNewGame({ id: 'g5', playerNames: ['Alice', 'Bob'], now: 1000 });
+    const [alice] = game.players;
+
+    expect(() =>
+      saveRoundEntries(game, 1, {
+        [alice.id]: { playerId: alice.id, wentOut: true, cards: [], manualPoints: null },
+      }),
+    ).toThrow(/Missing score entry/i);
+  });
+
+  it('clamps negative manual points to 0 and marks player wentOut', () => {
+    let game = createNewGame({ id: 'g6', playerNames: ['Alice', 'Bob'], now: 1000 });
+    const [alice, bob] = game.players;
+
+    game = saveRoundEntries(game, 1, {
+      [alice.id]: { playerId: alice.id, wentOut: false, cards: [], manualPoints: -15 },
+      [bob.id]: { playerId: bob.id, wentOut: false, cards: [], manualPoints: 18 },
+    });
+
+    expect(game.rounds[1].entries[alice.id].points).toBe(0);
+    expect(game.rounds[1].entries[alice.id].wentOut).toBe(true);
+    expect(game.rounds[1].entries[bob.id].points).toBe(18);
   });
 });

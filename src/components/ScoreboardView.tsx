@@ -110,9 +110,9 @@ export function ScoreboardView({
     : [...STANDARD_ROUNDS];
 
   return (
-    <div className="min-h-[100dvh] max-w-xl mx-auto flex flex-col pb-28">
+    <div className="min-h-[100dvh] w-full max-w-3xl mx-auto flex flex-col pb-28">
       {/* Sticky Top Bar */}
-      <header className="sticky top-0 z-30 bg-[#220A38]/90 backdrop-blur-md border-b border-purple-400/20 px-4 py-3">
+      <header className="sticky top-0 z-30 bg-[#220A38]/90 backdrop-blur-md border-b border-purple-400/20 px-4 sm:px-6 safe-pt pb-3">
         <div className="flex items-center justify-between gap-2">
           <button
             type="button"
@@ -204,7 +204,7 @@ export function ScoreboardView({
       </header>
 
       {/* Main Content */}
-      <main className="flex-1 px-4 pt-4">
+      <main className="flex-1 px-4 sm:px-6 pt-4">
         {activeTab === 'score' ? (
           <div className="space-y-2.5">
             {activePlayers.map((standing) => {
@@ -401,8 +401,8 @@ export function ScoreboardView({
 
       {/* Bottom Sticky Submit Round Bar */}
       {activeTab === 'score' && (
-        <div className="fixed bottom-0 inset-x-0 z-30 bg-[#1A082B]/95 backdrop-blur-md border-t border-purple-400/20 p-4">
-          <div className="max-w-xl mx-auto">
+        <div className="fixed bottom-0 inset-x-0 z-30 bg-[#1A082B]/95 backdrop-blur-md border-t border-purple-400/20 px-4 pt-3 safe-pb">
+          <div className="max-w-3xl mx-auto">
             <button
               type="button"
               disabled={!allScored}

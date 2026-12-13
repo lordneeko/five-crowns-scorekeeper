@@ -158,7 +158,7 @@ export function CardPickerSheet({
           {mode === 'cards' ? (
             <>
               {/* Tap-to-Score Card Grid */}
-              <div className="grid grid-cols-4 gap-2.5">
+              <div className="grid grid-cols-[repeat(auto-fit,minmax(68px,1fr))] gap-2.5">
                 {ALL_CARD_RANKS.map((rank) => {
                   const pts = getCardPointValue(rank, round);
                   const wild = isCardWild(rank, round);
@@ -272,7 +272,7 @@ export function CardPickerSheet({
         </div>
 
         {/* Footer */}
-        <div className="px-5 py-4 bg-black/40 border-t border-purple-400/20 flex items-center justify-between gap-4">
+        <div className="px-5 pt-4 safe-pb bg-black/40 border-t border-purple-400/20 flex items-center justify-between gap-4">
           <div>
             <span className="block text-[11px] uppercase tracking-wider text-slate-400">
               Round Total
