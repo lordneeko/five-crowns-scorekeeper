@@ -16,7 +16,7 @@ export function RulesModal({ isOpen, onClose }: RulesModalProps) {
       aria-modal="true"
       aria-labelledby="rules-modal-title"
     >
-      <div className="w-full max-w-lg max-h-[88dvh] overflow-y-auto rounded-t-3xl sm:rounded-3xl bg-[#240D3A] border border-purple-400/25 shadow-2xl p-5 text-slate-100">
+      <div className="w-full max-w-lg max-h-[calc(100dvh-env(safe-area-inset-top)-1rem)] overflow-y-auto rounded-t-3xl sm:rounded-3xl bg-[#240D3A] border border-purple-400/25 shadow-2xl px-5 pt-5 safe-pb text-slate-100">
         <div className="flex items-center justify-between pb-3 border-b border-purple-400/20">
           <div className="flex items-center gap-2">
             <Crown className="w-5 h-5 text-amber-400" />
