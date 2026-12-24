@@ -1,7 +1,7 @@
 # Privacy Policy for Five Crowns Scorekeeper
 
 **Effective Date:** December 24, 2026  
-**Developer:** Scott (`lordneeko@gmail.com`)
+**Developer:** Scott (`thompsonandroidsolutions@gmail.com`)
 
 ## Summary
 
