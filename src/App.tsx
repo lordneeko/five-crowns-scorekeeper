@@ -4,7 +4,7 @@ import { HomeView } from './components/HomeView.tsx';
 import { NewGameModal } from './components/NewGameModal.tsx';
 import { RulesModal } from './components/RulesModal.tsx';
 import { ScoreboardView } from './components/ScoreboardView.tsx';
-import { createNewGame, saveRoundEntries, startTiebreakerRound } from './engine/rules.ts';
+import { createNewGame, endGameEarly, saveRoundEntries, startTiebreakerRound } from './engine/rules.ts';
 import type { GameRecord, PlayerRoundEntry, RoundNumber } from './engine/types.ts';
 import {
   deleteGame,
@@ -139,6 +139,12 @@ export function App() {
     await persistAndSetGame(updated, true);
   };
 
+  const handleEndGameEarly = async () => {
+    if (!currentGame) return;
+    const updated = endGameEarly(currentGame);
+    await persistAndSetGame(updated, true);
+  };
+
   const handlePlayAgainSamePlayers = () => {
     if (!currentGame) return;
     setRematchNames(currentGame.players.map((p) => p.name));
@@ -172,6 +178,7 @@ export function App() {
             onBackHome={handleBackHome}
             onOpenRules={() => setIsRulesOpen(true)}
             onSaveRound={handleSaveRound}
+            onEndGame={handleEndGameEarly}
           />
         )
       ) : (

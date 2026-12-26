@@ -213,7 +213,9 @@ export function GameSummaryView({
                             {score}
                           </button>
                         ) : (
-                          <span className="text-slate-600">—</span>
+                          <span className="text-slate-500 text-[10px]" title="Skipped">
+                            Skip
+                          </span>
                         )}
                       </td>
                     );
