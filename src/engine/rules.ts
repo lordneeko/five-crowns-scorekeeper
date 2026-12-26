@@ -358,6 +358,18 @@ export function startTiebreakerRound(game: GameRecord, now: number = Date.now())
   };
 }
 
+export function endGameEarly(game: GameRecord, now: number = Date.now()): GameRecord {
+  const draftGame: GameRecord = {
+    ...game,
+    status: 'completed',
+    updatedAt: now,
+    completedAt: now,
+    winnerIds: [],
+  };
+  draftGame.winnerIds = getLeaderIds(draftGame);
+  return draftGame;
+}
+
 export function computeGameStats(game: GameRecord): GameStats {
   const standings = computeStandings(game);
   const playerMap = new Map(game.players.map((p) => [p.id, p]));

@@ -4,6 +4,7 @@ import {
   computeGameStats,
   computeStandings,
   createNewGame,
+  endGameEarly,
   getCardPointValue,
   getRoundInfo,
   saveRoundEntries,
@@ -211,5 +212,25 @@ describe('Five Crowns Rules & Scoring Engine', () => {
     expect(game.rounds[1].entries[alice.id].points).toBe(0);
     expect(game.rounds[1].entries[alice.id].wentOut).toBe(true);
     expect(game.rounds[1].entries[bob.id].points).toBe(18);
+  });
+
+  it('ends a game early, crowns current leader, and leaves remaining rounds unplayed', () => {
+    let game = createNewGame({ id: 'g7', playerNames: ['Alice', 'Bob'], now: 1000 });
+    const [alice, bob] = game.players;
+
+    game = saveRoundEntries(game, 1, {
+      [alice.id]: { playerId: alice.id, wentOut: true, cards: [], manualPoints: null },
+      [bob.id]: { playerId: bob.id, wentOut: false, cards: ['K'], manualPoints: null },
+    });
+
+    const ended = endGameEarly(game, 2000);
+    expect(ended.status).toBe('completed');
+    expect(ended.completedAt).toBe(2000);
+    expect(ended.winnerIds).toEqual([alice.id]);
+
+    const standings = computeStandings(ended);
+    expect(standings[0].roundScores[1]).toBe(0);
+    expect(standings[0].roundScores[2]).toBeNull();
+    expect(standings[0].roundScores[11]).toBeNull();
   });
 });
