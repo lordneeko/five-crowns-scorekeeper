@@ -62,7 +62,7 @@ export function HomeView({
           className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/10 hover:bg-white/15 border border-white/10 text-xs font-semibold text-purple-100 transition"
         >
           <BookOpen className="w-4 h-4 text-amber-300" />
-          Rules
+          Scoring Rules
         </button>
       </header>
 
